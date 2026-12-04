@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Linux DO · 飞书云文档外观
 // @namespace    https://linux.do/
-// @version      2.9.2
+// @version      2.10.0
 // @description  将 Linux DO 的主页与话题页换成飞书云文档风格，浅色 / 深色外观自动跟随站点颜色模式。仅改变外观，保留站点原有内容与交互。
 // @author       Codex
 // @match        https://linux.do/*
@@ -154,7 +154,6 @@
 
     .lark-doc-theme .global-notice,
     .lark-doc-theme .category-breadcrumb,
-    .lark-doc-theme .top-lists,
     .lark-doc-theme .navigation-controls,
     .lark-doc-theme .topic-map.--bottom {
       display: none !important;
@@ -723,6 +722,153 @@
       height: 2px;
       border-radius: 2px 2px 0 0;
       background: var(--lark-blue);
+    }
+
+    /* 排行榜时间筛选器：原生节点留在 Glimmer 容器内隐藏，顶部镜像按钮通过 forwardClonedButtonClick 触发 */
+    .lark-doc-home .top-lists {
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+
+    .lark-doc-home .top-lists .period-chooser {
+      display: block !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .lark-doc-home .top-lists .period-chooser > .period-chooser-header {
+      position: fixed !important;
+      top: -9999px !important;
+      left: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      overflow: hidden !important;
+    }
+
+    .lark-doc-home .lark-top-lists-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      padding: 0;
+    }
+
+    .lark-doc-home .lark-period-chooser-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      height: 32px;
+      margin: 0;
+      padding: 0 10px 0 12px;
+      border: 1px solid var(--lark-line);
+      border-radius: 7px;
+      background: var(--lark-bg);
+      color: var(--lark-text);
+      box-shadow: 0 1px 2px var(--lark-shadow-1);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 20px;
+      cursor: pointer;
+      transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        box-shadow 120ms ease;
+    }
+
+    .lark-doc-home .lark-period-chooser-trigger:is(:hover, :focus-visible) {
+      border-color: var(--lark-line-strong);
+      background: var(--lark-fill-hover);
+      color: var(--lark-text);
+      outline: none;
+    }
+
+    .lark-doc-home .lark-period-chooser-trigger.is-open {
+      border-color: var(--lark-blue-soft);
+      background: var(--lark-bg);
+      box-shadow: 0 0 0 2px var(--lark-focus-ring);
+    }
+
+    .lark-doc-home .lark-period-chooser-label {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .lark-doc-home .lark-period-date-section {
+      color: var(--lark-text);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    .lark-doc-home .lark-period-date-string {
+      color: var(--lark-text-3);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    .lark-doc-home .lark-period-chooser-arrow {
+      width: 14px;
+      height: 14px;
+      flex: none;
+      color: var(--lark-text-3);
+      transition: transform 120ms ease, color 120ms ease;
+    }
+
+    .lark-doc-home .lark-period-chooser-trigger.is-open .lark-period-chooser-arrow {
+      color: var(--lark-blue-strong);
+      transform: rotate(180deg);
+    }
+
+    .lark-doc-home .period-chooser .select-kit-collection {
+      padding: 4px !important;
+      background: transparent !important;
+    }
+
+    .lark-doc-home .period-chooser .period-chooser-row {
+      display: flex !important;
+      align-items: baseline !important;
+      gap: 8px !important;
+      margin: 1px 0 !important;
+      padding: 8px 10px !important;
+      border-radius: 6px !important;
+      color: var(--lark-text) !important;
+    }
+
+    .lark-doc-home .period-chooser .period-chooser-row .date-section {
+      color: var(--lark-text) !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      line-height: 20px !important;
+    }
+
+    .lark-doc-home .period-chooser .period-chooser-row .top-date-string {
+      color: var(--lark-text-3) !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      line-height: 20px !important;
+    }
+
+    .lark-doc-home .period-chooser .period-chooser-row.is-selected {
+      background: var(--lark-active-bg) !important;
+    }
+
+    .lark-doc-home
+      .period-chooser
+      .period-chooser-row.is-selected
+      .date-section {
+      color: var(--lark-blue-strong) !important;
     }
 
     .lark-doc-home .topic-list {
@@ -1864,6 +2010,130 @@
 
   }
 
+  function isPeriodChooserOpen(chooser) {
+    return Boolean(
+      chooser?.hasAttribute("open") || chooser?.classList.contains("is-expanded")
+    );
+  }
+
+  function makeTopPeriodControl() {
+    const navigationContainer = document.querySelector(
+      ".list-controls .navigation-container"
+    );
+    const sourceChooser = document.querySelector(".top-lists .period-chooser");
+    const sourceHeader = sourceChooser?.querySelector(":scope > .period-chooser-header");
+    let bar = document.querySelector(".lark-top-lists-bar");
+
+    if (!navigationContainer || !sourceChooser || !sourceHeader) {
+      bar?.remove();
+      return;
+    }
+
+    if (!sourceChooser.dataset.larkPeriodToggleBound) {
+      sourceChooser.dataset.larkPeriodToggleBound = "true";
+      sourceChooser.addEventListener("toggle", scheduleApply);
+    }
+
+    const dateSection =
+      sourceHeader.querySelector(".date-section")?.textContent?.trim() || "";
+    const topDateString =
+      sourceHeader.querySelector(".top-date-string")?.textContent?.trim() || "";
+    const fallbackText =
+      sourceHeader.textContent?.trim().replace(/\s+/g, " ") || "按期间筛选";
+    const ariaLabel =
+      sourceHeader.getAttribute("aria-label") ||
+      sourceHeader.getAttribute("name") ||
+      "按期间筛选";
+    const isOpen = isPeriodChooserOpen(sourceChooser);
+    const signature = [dateSection, topDateString, fallbackText, ariaLabel].join("|");
+
+    let trigger = bar?.querySelector(":scope > .lark-period-chooser-trigger");
+    const needsRebuild =
+      !bar ||
+      !trigger ||
+      bar._larkPeriodSource !== sourceHeader ||
+      bar.dataset.signature !== signature;
+
+    if (needsRebuild) {
+      bar?.remove();
+      bar = document.createElement("div");
+      bar.className = "lark-top-lists-bar";
+      bar.dataset.signature = signature;
+      bar._larkPeriodSource = sourceHeader;
+
+      trigger = document.createElement("button");
+      trigger.className = "lark-period-chooser-trigger";
+      trigger.type = "button";
+      trigger.setAttribute("aria-haspopup", "listbox");
+      trigger.setAttribute("aria-label", ariaLabel);
+
+      const label = document.createElement("span");
+      label.className = "lark-period-chooser-label";
+      if (dateSection || topDateString) {
+        if (dateSection) {
+          const section = document.createElement("span");
+          section.className = "lark-period-date-section";
+          section.textContent = dateSection;
+          label.appendChild(section);
+        }
+        if (topDateString) {
+          const dateStr = document.createElement("span");
+          dateStr.className = "lark-period-date-string";
+          dateStr.textContent = topDateString;
+          label.appendChild(dateStr);
+        }
+      } else {
+        const text = document.createElement("span");
+        text.className = "lark-period-date-section";
+        text.textContent = fallbackText;
+        label.appendChild(text);
+      }
+
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arrow.setAttribute("class", "lark-period-chooser-arrow");
+      arrow.setAttribute("viewBox", "0 0 24 24");
+      arrow.setAttribute("fill", "none");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.innerHTML =
+        '<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+
+      trigger.addEventListener("pointerdown", (event) => {
+        trigger.dataset.wasOpen = isPeriodChooserOpen(sourceChooser) ? "1" : "0";
+        event.stopPropagation();
+      });
+      trigger.addEventListener("mousedown", (event) => {
+        event.stopPropagation();
+      });
+      trigger.addEventListener("pointercancel", () => {
+        delete trigger.dataset.wasOpen;
+      });
+      trigger.addEventListener("blur", () => {
+        delete trigger.dataset.wasOpen;
+      });
+      trigger.addEventListener("click", (event) => {
+        const wasOpen = trigger.dataset.wasOpen === "1";
+        delete trigger.dataset.wasOpen;
+        if (wasOpen && !isPeriodChooserOpen(sourceChooser)) {
+          event.preventDefault();
+          event.stopPropagation();
+          scheduleApply();
+          return;
+        }
+        forwardClonedButtonClick(event, sourceHeader, trigger);
+        requestAnimationFrame(scheduleApply);
+      });
+
+      trigger.append(label, arrow);
+      bar.appendChild(trigger);
+    }
+
+    if (bar.nextElementSibling !== navigationContainer) {
+      navigationContainer.before(bar);
+    }
+    trigger.classList.toggle("is-open", isOpen);
+    trigger.setAttribute("aria-expanded", String(isOpen));
+  }
+
   function makeTopicContext() {
     const headerContents = document.querySelector(".d-header .contents");
     if (!headerContents) return;
@@ -2625,6 +2895,7 @@
     const topicContext = document.querySelector(".lark-topic-context");
     if (isTopic) {
       homeHeading?.remove();
+      document.querySelector(".lark-top-lists-bar")?.remove();
       makeTopicContext();
       markTopicFullNames(postRowsThemed);
       syncBoostLists(postRowsThemed);
@@ -2642,6 +2913,7 @@
       document.documentElement.classList.remove("lark-topic-tools-open");
       makeHomeHeading();
       makeCreateTopicButton();
+      makeTopPeriodControl();
       makeColumnLabels();
       makeOwnerNames();
     }
