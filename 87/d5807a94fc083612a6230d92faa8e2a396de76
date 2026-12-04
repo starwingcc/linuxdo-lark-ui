@@ -1,0 +1,23 @@
+linuxdo-lark.user.js
+  s_5ab5d65e8396cd::t_f8e631ad89de9f 2898,2916
+  s_5ab5d65e8396cd::t_cbba04bc5c9e81 727,729-731,733,737-738,740,743-749,751-781,788-825,829-830
+  s_5ab5d65e8396cd::t_b48033cfece085 2013-2136
+  s_5ab5d65e8396cd::t_bc7434a812f1dc 728,732,734-736,739,741-742,750,782-787,826-828,831-873
+  s_5ab5d65e8396cd::t_5c80fd164d284f 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "87d5807a94fc083612a6230d92faa8e2a396de76",
+  "prompts": {},
+  "sessions": {
+    "s_5ab5d65e8396cd": {
+      "agent_id": {
+        "tool": "chengxiaobang",
+        "id": "s_fm84g64zf30f",
+        "model": "gemini-4-hydrogen"
+      },
+      "human_author": "starwingcc <707491663@qq.com>"
+    }
+  }
+}
